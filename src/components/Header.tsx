@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -27,7 +28,9 @@ export default function Header() {
   return (
     <header className={headerClass}>
       <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <Link href="/" className="font-bold text-xl">Shoe Factory LA</Link>
+        <Link href="/" aria-label="Shoe Factory Los Angeles" className="inline-block bg-white rounded-md px-2.5 py-1.5 shadow-sm">
+          <Image src="/images/logo.png" alt="Shoe Factory Los Angeles" width={975} height={576} priority className="h-11 w-auto" />
+        </Link>
         <nav className="hidden md:flex items-center gap-6">
           <Link href="/" className="hover:text-amber-600">Home</Link>
           <Link href="/about" className="hover:text-amber-600">About Us</Link>
