@@ -14,6 +14,7 @@ export default function BookingEmbed() {
         const dlWindow = window as unknown as { dataLayer?: Record<string, unknown>[] };
         dlWindow.dataLayer = dlWindow.dataLayer ?? [];
         dlWindow.dataLayer.push({ event: "book_appointment" });
+        dlWindow.dataLayer.push({ event: "appointment_booked" });
       }
       if (e.origin !== ORIGIN || !iframeRef.current) return;
 
