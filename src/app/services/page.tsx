@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import AffirmPromo from '@/components/AffirmPromo';
 
 export const metadata: Metadata = { title: 'Services' };
 
@@ -24,6 +25,7 @@ export default function ServicesPage() {
           {services.map((s, i) => <div key={i} className="bg-gray-50 p-6 rounded-lg"><h3 className="font-bold text-gray-900 mb-2">{s.name}</h3><p className="text-gray-600 text-sm">{s.desc}</p></div>)}
         </div>
       </section>
+      <AffirmPromo />
     </div>
   );
 }
