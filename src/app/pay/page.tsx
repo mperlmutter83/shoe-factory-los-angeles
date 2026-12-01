@@ -58,6 +58,17 @@ export default function PayPage() {
     setStatus('loading');
     const cents = Math.round(dollars * 100);
 
+    // Affirm's error iframe (e.g. when keys are deactivated) never fires
+    // onFail/onInvalid — without this timer the button stays stuck on
+    // "Opening Affirm…" forever. With mode:'redirect' a successful
+    // checkout leaves the page, so still being here means it failed.
+    const failTimer = window.setTimeout(() => {
+      setStatus('error');
+      setError(
+        'Affirm checkout did not open. Affirm may be temporarily unavailable — please call (323) 918-4993 and we can take your payment by card.'
+      );
+    }, 10000);
+
     window.affirm.checkout({
       merchant: {
         user_confirmation_url: `${window.location.origin}/pay/confirm`,
@@ -94,10 +105,12 @@ export default function PayPage() {
 
     window.affirm.checkout.open({
       onFail: () => {
+        window.clearTimeout(failTimer);
         setStatus('error');
         setError('Checkout could not start. Please check your details and try again.');
       },
       onInvalid: () => {
+        window.clearTimeout(failTimer);
         setStatus('error');
         setError('Some details look off — please review and try again.');
       },
